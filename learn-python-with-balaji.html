@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Python with Balaji</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #141626;
+    --card: #1a1e33;
+    --border: #252a45;
+    --accent: #f7c948;
+    --accent2: #5ce8a4;
+    --accent3: #7b8cff;
+    --text: #e8eaf6;
+    --muted: #7a82a8;
+    --code-bg: #0a0c17;
+    --danger: #ff6b6b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+
+  .logo {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-top {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .logo-main {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .logo-main span { color: var(--accent); }
+
+  .progress-wrap {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  .nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+  .nav::-webkit-scrollbar { width: 4px; }
+  .nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .nav-section {
+    padding: 10px 24px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-item.active {
+    color: var(--accent);
+    background: rgba(247,201,72,0.07);
+    border-left-color: var(--accent);
+  }
+  .nav-item.done { color: var(--accent2); }
+  .nav-item .icon { font-size: 16px; flex-shrink: 0; }
+  .nav-item .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    opacity: 0.5;
+    margin-left: auto;
+  }
+
+  /* MAIN */
+  .main {
+    margin-left: 280px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .breadcrumb span { color: var(--accent); }
+
+  .badge {
+    background: rgba(247,201,72,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(247,201,72,0.3);
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* CONTENT */
+  .content {
+    flex: 1;
+    padding: 40px;
+    max-width: 900px;
+  }
+
+  .lesson-header {
+    margin-bottom: 36px;
+    animation: fadeUp 0.4s ease;
+  }
+  .lesson-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: rgba(92,232,164,0.1);
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .lesson-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--text), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lesson-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 650px;
+  }
+
+  .section-block {
+    margin-bottom: 36px;
+    animation: fadeUp 0.4s ease;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .explain-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    line-height: 1.8;
+    color: #c5c9e0;
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .explain-box strong { color: var(--accent); font-weight: 700; }
+  .explain-box code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--code-bg);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--accent2);
+    font-size: 13px;
+  }
+
+  .tip-box {
+    background: rgba(123,140,255,0.08);
+    border: 1px solid rgba(123,140,255,0.25);
+    border-left: 4px solid var(--accent3);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #b0b8f0;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .tip-box b { color: var(--accent3); }
+
+  .warn-box {
+    background: rgba(255,107,107,0.07);
+    border: 1px solid rgba(255,107,107,0.25);
+    border-left: 4px solid var(--danger);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: #f0b0b0;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .code-lang {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+  .copy-btn {
+    background: rgba(247,201,72,0.1);
+    border: 1px solid rgba(247,201,72,0.3);
+    color: var(--accent);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+  }
+  .copy-btn:hover { background: rgba(247,201,72,0.2); }
+  pre {
+    padding: 22px 22px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: #cdd6f4;
+  }
+  pre .kw { color: #cba6f7; font-weight: 700; }
+  pre .fn { color: #89b4fa; }
+  pre .str { color: #a6e3a1; }
+  pre .num { color: #fab387; }
+  pre .cmt { color: #585b70; font-style: italic; }
+  pre .builtin { color: #f38ba8; }
+  pre .op { color: #89dceb; }
+
+  .output-block {
+    background: #080a12;
+    border: 1px solid #1e2234;
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-bottom: 18px;
+  }
+  .output-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .output-block pre {
+    padding: 0;
+    color: var(--accent2);
+    font-size: 13px;
+  }
+
+  /* QUIZ */
+  .quiz-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .quiz-opt:hover { border-color: var(--accent3); color: var(--text); background: rgba(123,140,255,0.06); }
+  .quiz-opt.correct { border-color: var(--accent2); color: var(--accent2); background: rgba(92,232,164,0.08); }
+  .quiz-opt.wrong { border-color: var(--danger); color: var(--danger); background: rgba(255,107,107,0.08); }
+  .quiz-result { margin-top: 14px; font-size: 13px; font-weight: 700; display: none; }
+
+  /* NAV BUTTONS */
+  .nav-btns {
+    display: flex;
+    gap: 14px;
+    padding: 30px 40px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+  .btn {
+    padding: 12px 28px;
+    border-radius: 9px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0f1a;
+    flex: 1;
+  }
+  .btn-primary:hover { background: #ffe066; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { color: var(--text); border-color: var(--muted); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* TOPIC CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .content { padding: 24px 20px; }
+    .topbar { padding: 16px 20px; }
+    .nav-btns { padding: 20px; }
+    .lesson-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-top">🐍 Python Course</div>
+    <div class="logo-main">Learn Python<br>with <span>Balaji</span></div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Your Progress</span><span id="prog-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <nav class="nav" id="nav">
+    <div class="nav-section">Beginner</div>
+    <div class="nav-item active" data-lesson="0"><span class="icon">🏠</span> Introduction<span class="num">01</span></div>
+    <div class="nav-item" data-lesson="1"><span class="icon">📦</span> Variables & Types<span class="num">02</span></div>
+    <div class="nav-item" data-lesson="2"><span class="icon">🔢</span> Operators<span class="num">03</span></div>
+    <div class="nav-item" data-lesson="3"><span class="icon">📝</span> Strings<span class="num">04</span></div>
+    <div class="nav-item" data-lesson="4"><span class="icon">📋</span> Lists<span class="num">05</span></div>
+    <div class="nav-item" data-lesson="5"><span class="icon">🗂️</span> Dictionaries<span class="num">06</span></div>
+    <div class="nav-section">Intermediate</div>
+    <div class="nav-item" data-lesson="6"><span class="icon">🔀</span> If / Else<span class="num">07</span></div>
+    <div class="nav-item" data-lesson="7"><span class="icon">🔄</span> Loops<span class="num">08</span></div>
+    <div class="nav-item" data-lesson="8"><span class="icon">⚙️</span> Functions<span class="num">09</span></div>
+    <div class="nav-item" data-lesson="9"><span class="icon">❗</span> Error Handling<span class="num">10</span></div>
+    <div class="nav-section">Advanced</div>
+    <div class="nav-item" data-lesson="10"><span class="icon">🏛️</span> Classes & OOP<span class="num">11</span></div>
+    <div class="nav-item" data-lesson="11"><span class="icon">📂</span> File Handling<span class="num">12</span></div>
+    <div class="nav-item" data-lesson="12"><span class="icon">📦</span> Modules<span class="num">13</span></div>
+    <div class="nav-item" data-lesson="13"><span class="icon">🏆</span> Final Project<span class="num">14</span></div>
+  </nav>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="breadcrumb">learn-python / <span id="crumb">introduction</span></div>
+    <div class="badge" id="lesson-badge">Lesson 1 / 14</div>
+  </div>
+
+  <div class="content" id="content">
+    <!-- Dynamically rendered -->
+  </div>
+
+  <div class="nav-btns">
+    <button class="btn btn-secondary" id="prev-btn" onclick="changeLesson(-1)">← Previous</button>
+    <button class="btn btn-primary" id="next-btn" onclick="changeLesson(1)">Next Lesson →</button>
+  </div>
+</div>
+
+<script>
+const lessons = [
+  // 0 - INTRO
+  {
+    tag: "Welcome",
+    title: "Introduction to Python",
+    desc: "Welcome to Learn Python with Balaji! Python is one of the most popular and beginner-friendly programming languages in the world. Let's start your journey!",
+    crumb: "introduction",
+    content: `
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">Lessons</div></div>
+        <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Code Examples</div></div>
+        <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Possibilities</div></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">What is Python?</div>
+        <div class="explain-box">
+          Python is a <strong>high-level, interpreted programming language</strong> created by <strong>Guido van Rossum</strong> in 1991. It is known for its simple, readable syntax that resembles plain English. Python is used in <strong>web development</strong>, <strong>data science</strong>, <strong>machine learning</strong>, <strong>automation</strong>, and much more.
+        </div>
+        <div class="tip-box"><b>🌟 Fun Fact:</b> Python is named after the British comedy group "Monty Python", not the snake!</div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Your First Python Program</div>
+        <div class="explain-box">Every programmer starts with a <code>Hello, World!</code> program. In Python, it's just one line!</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># This is your first Python program</span>
+<span class="fn">print</span>(<span class="str">"Hello, World!"</span>)
+<span class="fn">print</span>(<span class="str">"Welcome to Learn Python with Balaji! 🐍"</span>)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Hello, World!
+Welcome to Learn Python with Balaji! 🐍</pre></div>
+        <div class="explain-box"><code>print()</code> is a built-in Python <strong>function</strong> that displays output on the screen. Text inside quotes is called a <strong>string</strong>.</div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Why Learn Python?</div>
+        <div class="chips">
+          <span class="chip">Easy to Learn</span><span class="chip">Huge Community</span><span class="chip">Data Science</span>
+          <span class="chip">AI & ML</span><span class="chip">Web Dev</span><span class="chip">Automation</span><span class="chip">Free & Open Source</span>
+        </div>
+      </div>
+    `
+  },
+  // 1 - VARIABLES
+  {
+    tag: "Lesson 2",
+    title: "Variables & Data Types",
+    desc: "Learn how to store and work with data in Python using variables and the most common data types.",
+    crumb: "variables",
+    content: `
+      <div class="section-block">
+        <div class="section-title">What is a Variable?</div>
+        <div class="explain-box">A <strong>variable</strong> is like a container that stores a value. In Python, you don't need to declare a type — just assign a value and Python figures out the type automatically!</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Creating variables</span>
+name <span class="op">=</span> <span class="str">"Balaji"</span>       <span class="cmt"># String</span>
+age <span class="op">=</span> <span class="num">25</span>             <span class="cmt"># Integer</span>
+height <span class="op">=</span> <span class="num">5.9</span>          <span class="cmt"># Float</span>
+is_student <span class="op">=</span> <span class="kw">True</span>    <span class="cmt"># Boolean</span>
+
+<span class="fn">print</span>(name)
+<span class="fn">print</span>(age)
+<span class="fn">print</span>(height)
+<span class="fn">print</span>(is_student)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Balaji
+25
+5.9
+True</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Data Types</div>
+        <div class="explain-box">
+          Python has 4 basic data types:<br><br>
+          • <strong>int</strong> — whole numbers like <code>10</code>, <code>-5</code>, <code>100</code><br>
+          • <strong>float</strong> — decimal numbers like <code>3.14</code>, <code>-0.5</code><br>
+          • <strong>str</strong> — text like <code>"hello"</code>, <code>'Balaji'</code><br>
+          • <strong>bool</strong> — True or False only
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Check type with type()</span>
+x <span class="op">=</span> <span class="num">42</span>
+<span class="fn">print</span>(<span class="fn">type</span>(x))    <span class="cmt"># &lt;class 'int'&gt;</span>
+
+y <span class="op">=</span> <span class="num">3.14</span>
+<span class="fn">print</span>(<span class="fn">type</span>(y))    <span class="cmt"># &lt;class 'float'&gt;</span>
+
+z <span class="op">=</span> <span class="str">"Python"</span>
+<span class="fn">print</span>(<span class="fn">type</span>(z))    <span class="cmt"># &lt;class 'str'&gt;</span>
+
+<span class="cmt"># Type conversion</span>
+num_str <span class="op">=</span> <span class="fn">str</span>(<span class="num">100</span>)   <span class="cmt"># "100"</span>
+num_int <span class="op">=</span> <span class="fn">int</span>(<span class="str">"50"</span>) <span class="cmt"># 50</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Quick Quiz</div>
+        <div class="quiz-block" data-answer="1">
+          <div class="quiz-q">What data type is <code>price = 9.99</code>?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="checkQuiz(this,0)">int</div>
+            <div class="quiz-opt" onclick="checkQuiz(this,1)">float</div>
+            <div class="quiz-opt" onclick="checkQuiz(this,2)">str</div>
+            <div class="quiz-opt" onclick="checkQuiz(this,3)">bool</div>
+          </div>
+          <div class="quiz-result"></div>
+        </div>
+      </div>
+    `
+  },
+  // 2 - OPERATORS
+  {
+    tag: "Lesson 3",
+    title: "Operators",
+    desc: "Operators let you perform calculations and comparisons. Python supports arithmetic, comparison, and logical operators.",
+    crumb: "operators",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Arithmetic Operators</div>
+        <div class="explain-box">Use these to perform <strong>math operations</strong>:</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>a <span class="op">=</span> <span class="num">10</span>
+b <span class="op">=</span> <span class="num">3</span>
+
+<span class="fn">print</span>(a <span class="op">+</span> b)   <span class="cmt"># Addition      → 13</span>
+<span class="fn">print</span>(a <span class="op">-</span> b)   <span class="cmt"># Subtraction   → 7</span>
+<span class="fn">print</span>(a <span class="op">*</span> b)   <span class="cmt"># Multiplication → 30</span>
+<span class="fn">print</span>(a <span class="op">/</span> b)   <span class="cmt"># Division      → 3.333...</span>
+<span class="fn">print</span>(a <span class="op">//</span> b)  <span class="cmt"># Floor division → 3</span>
+<span class="fn">print</span>(a <span class="op">%</span> b)   <span class="cmt"># Modulus (remainder) → 1</span>
+<span class="fn">print</span>(a <span class="op">**</span> b)  <span class="cmt"># Exponent → 1000</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>13
+7
+30
+3.3333333333333335
+3
+1
+1000</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Comparison & Logical Operators</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>x <span class="op">=</span> <span class="num">10</span>
+y <span class="op">=</span> <span class="num">20</span>
+
+<span class="cmt"># Comparison (returns True/False)</span>
+<span class="fn">print</span>(x <span class="op">==</span> y)   <span class="cmt"># Equal         → False</span>
+<span class="fn">print</span>(x <span class="op">!=</span> y)   <span class="cmt"># Not equal     → True</span>
+<span class="fn">print</span>(x <span class="op">&lt;</span> y)    <span class="cmt"># Less than     → True</span>
+<span class="fn">print</span>(x <span class="op">&gt;=</span> y)   <span class="cmt"># Greater/equal → False</span>
+
+<span class="cmt"># Logical operators</span>
+<span class="fn">print</span>(x <span class="op">&lt;</span> y <span class="kw">and</span> y <span class="op">&gt;</span> <span class="num">5</span>)   <span class="cmt"># and → True</span>
+<span class="fn">print</span>(x <span class="op">&gt;</span> y <span class="kw">or</span> y <span class="op">&gt;</span> <span class="num">5</span>)    <span class="cmt"># or  → True</span>
+<span class="fn">print</span>(<span class="kw">not</span> (x <span class="op">==</span> y))       <span class="cmt"># not → True</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>False
+True
+True
+False
+True
+True
+True</pre></div>
+      </div>
+    `
+  },
+  // 3 - STRINGS
+  {
+    tag: "Lesson 4",
+    title: "Strings",
+    desc: "Strings are sequences of characters. Python provides powerful tools for manipulating text.",
+    crumb: "strings",
+    content: `
+      <div class="section-block">
+        <div class="section-title">String Basics</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>name <span class="op">=</span> <span class="str">"Balaji"</span>
+greeting <span class="op">=</span> <span class="str">'Hello'</span>
+
+<span class="cmt"># Concatenation</span>
+<span class="fn">print</span>(greeting <span class="op">+</span> <span class="str">" "</span> <span class="op">+</span> name)  <span class="cmt"># Hello Balaji</span>
+
+<span class="cmt"># f-string (modern way)</span>
+<span class="fn">print</span>(<span class="str">f"My name is <span class="op">{</span>name<span class="op">}</span>"</span>)
+
+<span class="cmt"># String methods</span>
+<span class="fn">print</span>(name.<span class="fn">upper</span>())       <span class="cmt"># BALAJI</span>
+<span class="fn">print</span>(name.<span class="fn">lower</span>())       <span class="cmt"># balaji</span>
+<span class="fn">print</span>(name.<span class="fn">len</span>())          <span class="cmt"># Error - use len()</span>
+<span class="fn">print</span>(<span class="fn">len</span>(name))           <span class="cmt"># 6</span>
+<span class="fn">print</span>(name.<span class="fn">replace</span>(<span class="str">"B"</span>, <span class="str">"b"</span>))  <span class="cmt"># balaji</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Hello Balaji
+My name is Balaji
+BALAJI
+balaji
+6
+balaji</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">String Slicing</div>
+        <div class="explain-box">You can access parts of a string using <strong>indexing</strong> and <strong>slicing</strong>. Python starts counting from <code>0</code>.</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>text <span class="op">=</span> <span class="str">"Python"</span>
+<span class="cmt">#       0 1 2 3 4 5</span>
+
+<span class="fn">print</span>(text[<span class="num">0</span>])      <span class="cmt"># P (first char)</span>
+<span class="fn">print</span>(text[<span class="op">-</span><span class="num">1</span>])     <span class="cmt"># n (last char)</span>
+<span class="fn">print</span>(text[<span class="num">0</span>:<span class="num">3</span>])    <span class="cmt"># Pyt</span>
+<span class="fn">print</span>(text[<span class="num">2</span>:])     <span class="cmt"># thon</span>
+<span class="fn">print</span>(text[::<span class="op">-</span><span class="num">1</span>])   <span class="cmt"># nohtyP (reversed)</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>P
+n
+Pyt
+thon
+nohtyP</pre></div>
+        <div class="tip-box"><b>💡 Tip:</b> String indices start at 0. Negative indices count from the end. <code>text[-1]</code> always gives the last character.</div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Quick Quiz</div>
+        <div class="quiz-block" data-answer="2">
+          <div class="quiz-q">What does <code>"Python"[1:4]</code> return?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" onclick="checkQuiz(this,0)">Pyt</div>
+            <div class="quiz-opt" onclick="checkQuiz(this,1)">Pyth</div>
+            <div class="quiz-opt" onclick="checkQuiz(this,2)">yth</div>
+            <div class="quiz-opt" onclick="checkQuiz(this,3)">ytho</div>
+          </div>
+          <div class="quiz-result"></div>
+        </div>
+      </div>
+    `
+  },
+  // 4 - LISTS
+  {
+    tag: "Lesson 5",
+    title: "Lists",
+    desc: "Lists are ordered, mutable collections. They're one of Python's most powerful and flexible data structures.",
+    crumb: "lists",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Creating & Accessing Lists</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Creating a list</span>
+fruits <span class="op">=</span> [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+numbers <span class="op">=</span> [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+mixed <span class="op">=</span> [<span class="str">"Balaji"</span>, <span class="num">25</span>, <span class="kw">True</span>, <span class="num">3.14</span>]
+
+<span class="cmt"># Accessing elements</span>
+<span class="fn">print</span>(fruits[<span class="num">0</span>])    <span class="cmt"># apple</span>
+<span class="fn">print</span>(fruits[<span class="op">-</span><span class="num">1</span>])   <span class="cmt"># cherry</span>
+<span class="fn">print</span>(<span class="fn">len</span>(fruits))  <span class="cmt"># 3</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>apple
+cherry
+3</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">List Methods</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>fruits <span class="op">=</span> [<span class="str">"apple"</span>, <span class="str">"banana"</span>]
+
+fruits.<span class="fn">append</span>(<span class="str">"mango"</span>)     <span class="cmt"># Add to end</span>
+<span class="fn">print</span>(fruits)  <span class="cmt"># ['apple', 'banana', 'mango']</span>
+
+fruits.<span class="fn">insert</span>(<span class="num">1</span>, <span class="str">"grape"</span>)   <span class="cmt"># Insert at index</span>
+<span class="fn">print</span>(fruits)
+
+fruits.<span class="fn">remove</span>(<span class="str">"banana"</span>)    <span class="cmt"># Remove by value</span>
+<span class="fn">print</span>(fruits)
+
+fruits.<span class="fn">sort</span>()              <span class="cmt"># Sort alphabetically</span>
+<span class="fn">print</span>(fruits)
+
+<span class="fn">print</span>(fruits.<span class="fn">index</span>(<span class="str">"apple"</span>))  <span class="cmt"># Find index → 0</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>['apple', 'banana', 'mango']
+['apple', 'grape', 'banana', 'mango']
+['apple', 'grape', 'mango']
+['apple', 'grape', 'mango']
+0</pre></div>
+      </div>
+    `
+  },
+  // 5 - DICTS
+  {
+    tag: "Lesson 6",
+    title: "Dictionaries",
+    desc: "Dictionaries store data as key-value pairs. They're perfect for structured data like records and objects.",
+    crumb: "dictionaries",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Creating Dictionaries</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Dictionary: key → value</span>
+student <span class="op">=</span> {
+    <span class="str">"name"</span>: <span class="str">"Balaji"</span>,
+    <span class="str">"age"</span>: <span class="num">25</span>,
+    <span class="str">"grade"</span>: <span class="str">"A"</span>
+}
+
+<span class="fn">print</span>(student[<span class="str">"name"</span>])     <span class="cmt"># Balaji</span>
+<span class="fn">print</span>(student.<span class="fn">get</span>(<span class="str">"age"</span>))  <span class="cmt"># 25 (safer way)</span>
+
+<span class="cmt"># Add / update</span>
+student[<span class="str">"city"</span>] <span class="op">=</span> <span class="str">"Chennai"</span>
+student[<span class="str">"age"</span>] <span class="op">=</span> <span class="num">26</span>
+
+<span class="cmt"># Loop through</span>
+<span class="kw">for</span> key, value <span class="kw">in</span> student.<span class="fn">items</span>():
+    <span class="fn">print</span>(<span class="str">f"<span class="op">{</span>key<span class="op">}</span>: <span class="op">{</span>value<span class="op">}</span>"</span>)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Balaji
+25
+name: Balaji
+age: 26
+grade: A
+city: Chennai</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Dictionary Methods</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>d <span class="op">=</span> {<span class="str">"a"</span>: <span class="num">1</span>, <span class="str">"b"</span>: <span class="num">2</span>, <span class="str">"c"</span>: <span class="num">3</span>}
+
+<span class="fn">print</span>(d.<span class="fn">keys</span>())    <span class="cmt"># dict_keys(['a', 'b', 'c'])</span>
+<span class="fn">print</span>(d.<span class="fn">values</span>())  <span class="cmt"># dict_values([1, 2, 3])</span>
+<span class="fn">print</span>(<span class="str">"a"</span> <span class="kw">in</span> d)    <span class="cmt"># True (key check)</span>
+
+<span class="kw">del</span> d[<span class="str">"b"</span>]         <span class="cmt"># Remove a key</span>
+<span class="fn">print</span>(d)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>dict_keys(['a', 'b', 'c'])
+dict_values([1, 2, 3])
+True
+{'a': 1, 'c': 3}</pre></div>
+      </div>
+    `
+  },
+  // 6 - IF/ELSE
+  {
+    tag: "Lesson 7",
+    title: "If / Else Statements",
+    desc: "Conditional statements let your program make decisions based on conditions.",
+    crumb: "if-else",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Basic If / Elif / Else</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>age <span class="op">=</span> <span class="num">18</span>
+
+<span class="kw">if</span> age <span class="op">&lt;</span> <span class="num">13</span>:
+    <span class="fn">print</span>(<span class="str">"You are a child"</span>)
+<span class="kw">elif</span> age <span class="op">&lt;</span> <span class="num">18</span>:
+    <span class="fn">print</span>(<span class="str">"You are a teenager"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"You are an adult"</span>)
+
+<span class="cmt"># Nested if</span>
+score <span class="op">=</span> <span class="num">85</span>
+<span class="kw">if</span> score <span class="op">&gt;=</span> <span class="num">90</span>:
+    grade <span class="op">=</span> <span class="str">"A+"</span>
+<span class="kw">elif</span> score <span class="op">&gt;=</span> <span class="num">80</span>:
+    grade <span class="op">=</span> <span class="str">"A"</span>
+<span class="kw">elif</span> score <span class="op">&gt;=</span> <span class="num">70</span>:
+    grade <span class="op">=</span> <span class="str">"B"</span>
+<span class="kw">else</span>:
+    grade <span class="op">=</span> <span class="str">"C or below"</span>
+
+<span class="fn">print</span>(<span class="str">f"Grade: <span class="op">{</span>grade<span class="op">}</span>"</span>)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>You are an adult
+Grade: A</pre></div>
+        <div class="tip-box"><b>💡 Indentation:</b> Python uses <strong>4 spaces</strong> (or 1 tab) to define code blocks. Indentation is NOT optional — it's part of the syntax!</div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Ternary / One-line If</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>x <span class="op">=</span> <span class="num">10</span>
+result <span class="op">=</span> <span class="str">"Even"</span> <span class="kw">if</span> x <span class="op">%</span> <span class="num">2</span> <span class="op">==</span> <span class="num">0</span> <span class="kw">else</span> <span class="str">"Odd"</span>
+<span class="fn">print</span>(result)   <span class="cmt"># Even</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Even</pre></div>
+      </div>
+    `
+  },
+  // 7 - LOOPS
+  {
+    tag: "Lesson 8",
+    title: "Loops",
+    desc: "Loops allow you to repeat code. Python has two main loops: for and while.",
+    crumb: "loops",
+    content: `
+      <div class="section-block">
+        <div class="section-title">For Loop</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Loop through a list</span>
+fruits <span class="op">=</span> [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+<span class="kw">for</span> fruit <span class="kw">in</span> fruits:
+    <span class="fn">print</span>(fruit)
+
+<span class="cmt"># range() loop</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="fn">print</span>(<span class="str">f"<span class="op">{</span>i<span class="op">}</span> x 5 = <span class="op">{</span>i <span class="op">*</span> <span class="num">5</span><span class="op">}</span>"</span>)
+
+<span class="cmt"># Loop with enumerate</span>
+<span class="kw">for</span> index, fruit <span class="kw">in</span> <span class="fn">enumerate</span>(fruits):
+    <span class="fn">print</span>(<span class="str">f"<span class="op">{</span>index<span class="op">}</span>: <span class="op">{</span>fruit<span class="op">}</span>"</span>)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>apple
+banana
+cherry
+1 x 5 = 5
+2 x 5 = 10
+3 x 5 = 15
+4 x 5 = 20
+5 x 5 = 25
+0: apple
+1: banana
+2: cherry</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">While Loop</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre>count <span class="op">=</span> <span class="num">1</span>
+<span class="kw">while</span> count <span class="op">&lt;=</span> <span class="num">5</span>:
+    <span class="fn">print</span>(<span class="str">f"Count: <span class="op">{</span>count<span class="op">}</span>"</span>)
+    count <span class="op">+=</span> <span class="num">1</span>
+
+<span class="cmt"># break and continue</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>):
+    <span class="kw">if</span> i <span class="op">==</span> <span class="num">3</span>:
+        <span class="kw">continue</span>   <span class="cmt"># Skip 3</span>
+    <span class="kw">if</span> i <span class="op">==</span> <span class="num">6</span>:
+        <span class="kw">break</span>      <span class="cmt"># Stop at 6</span>
+    <span class="fn">print</span>(i)       <span class="cmt"># 0,1,2,4,5</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Count: 1
+Count: 2
+Count: 3
+Count: 4
+Count: 5
+0
+1
+2
+4
+5</pre></div>
+      </div>
+    `
+  },
+  // 8 - FUNCTIONS
+  {
+    tag: "Lesson 9",
+    title: "Functions",
+    desc: "Functions let you write reusable blocks of code. They're the building blocks of every program.",
+    crumb: "functions",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Defining & Calling Functions</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Define a function</span>
+<span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="fn">print</span>(<span class="str">f"Hello, <span class="op">{</span>name<span class="op">}</span>! Welcome to Python!"</span>)
+
+<span class="fn">greet</span>(<span class="str">"Balaji"</span>)
+<span class="fn">greet</span>(<span class="str">"Alice"</span>)
+
+<span class="cmt"># Function with return value</span>
+<span class="kw">def</span> <span class="fn">add</span>(a, b):
+    <span class="kw">return</span> a <span class="op">+</span> b
+
+result <span class="op">=</span> <span class="fn">add</span>(<span class="num">5</span>, <span class="num">3</span>)
+<span class="fn">print</span>(result)   <span class="cmt"># 8</span>
+
+<span class="cmt"># Default arguments</span>
+<span class="kw">def</span> <span class="fn">power</span>(base, exp<span class="op">=</span><span class="num">2</span>):
+    <span class="kw">return</span> base <span class="op">**</span> exp
+
+<span class="fn">print</span>(<span class="fn">power</span>(<span class="num">3</span>))      <span class="cmt"># 9 (uses default exp=2)</span>
+<span class="fn">print</span>(<span class="fn">power</span>(<span class="num">2</span>, <span class="num">10</span>))  <span class="cmt"># 1024</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Hello, Balaji! Welcome to Python!
+Hello, Alice! Welcome to Python!
+8
+9
+1024</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Lambda Functions</div>
+        <div class="explain-box">A <strong>lambda</strong> is a short, anonymous function written in one line.</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Lambda syntax: lambda args: expression</span>
+square <span class="op">=</span> <span class="kw">lambda</span> x: x <span class="op">**</span> <span class="num">2</span>
+<span class="fn">print</span>(<span class="fn">square</span>(<span class="num">5</span>))   <span class="cmt"># 25</span>
+
+<span class="cmt"># Useful with sorted()</span>
+names <span class="op">=</span> [<span class="str">"Charlie"</span>, <span class="str">"Alice"</span>, <span class="str">"Bob"</span>]
+sorted_names <span class="op">=</span> <span class="fn">sorted</span>(names, key<span class="op">=</span><span class="kw">lambda</span> n: <span class="fn">len</span>(n))
+<span class="fn">print</span>(sorted_names)  <span class="cmt"># ['Bob', 'Alice', 'Charlie']</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>25
+['Bob', 'Alice', 'Charlie']</pre></div>
+      </div>
+    `
+  },
+  // 9 - ERRORS
+  {
+    tag: "Lesson 10",
+    title: "Error Handling",
+    desc: "Errors happen! Learn how to handle them gracefully so your program doesn't crash.",
+    crumb: "error-handling",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Try / Except</div>
+        <div class="explain-box">Wrap risky code in <code>try</code>. If an error occurs, Python jumps to <code>except</code> instead of crashing.</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Basic error handling</span>
+<span class="kw">try</span>:
+    result <span class="op">=</span> <span class="num">10</span> <span class="op">/</span> <span class="num">0</span>
+<span class="kw">except</span> <span class="builtin">ZeroDivisionError</span>:
+    <span class="fn">print</span>(<span class="str">"Cannot divide by zero!"</span>)
+
+<span class="cmt"># Multiple except blocks</span>
+<span class="kw">try</span>:
+    num <span class="op">=</span> <span class="fn">int</span>(<span class="str">"hello"</span>)
+<span class="kw">except</span> <span class="builtin">ValueError</span>:
+    <span class="fn">print</span>(<span class="str">"Invalid number!"</span>)
+<span class="kw">except</span> <span class="builtin">TypeError</span>:
+    <span class="fn">print</span>(<span class="str">"Wrong type!"</span>)
+<span class="kw">finally</span>:
+    <span class="fn">print</span>(<span class="str">"This always runs"</span>)
+
+<span class="cmt"># Raise your own error</span>
+<span class="kw">def</span> <span class="fn">check_age</span>(age):
+    <span class="kw">if</span> age <span class="op">&lt;</span> <span class="num">0</span>:
+        <span class="kw">raise</span> <span class="builtin">ValueError</span>(<span class="str">"Age cannot be negative"</span>)
+    <span class="kw">return</span> age</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Cannot divide by zero!
+Invalid number!
+This always runs</pre></div>
+        <div class="warn-box">⚠️ <b>Never</b> use bare <code>except:</code> without specifying an exception type. It hides all errors including bugs you want to see!</div>
+      </div>
+    `
+  },
+  // 10 - OOP
+  {
+    tag: "Lesson 11",
+    title: "Classes & OOP",
+    desc: "Object-Oriented Programming helps organize complex code. Classes are blueprints for creating objects.",
+    crumb: "oop",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Creating a Class</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="kw">class</span> <span class="fn">Student</span>:
+    <span class="cmt"># Constructor</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, age):
+        self.name <span class="op">=</span> name
+        self.age <span class="op">=</span> age
+        self.grade <span class="op">=</span> <span class="kw">None</span>
+
+    <span class="cmt"># Method</span>
+    <span class="kw">def</span> <span class="fn">introduce</span>(self):
+        <span class="fn">print</span>(<span class="str">f"Hi, I'm <span class="op">{</span>self.name<span class="op">}</span>, age <span class="op">{</span>self.age<span class="op">}</span>"</span>)
+
+    <span class="kw">def</span> <span class="fn">set_grade</span>(self, grade):
+        self.grade <span class="op">=</span> grade
+        <span class="fn">print</span>(<span class="str">f"Grade set to <span class="op">{</span>grade<span class="op">}</span>"</span>)
+
+<span class="cmt"># Create objects</span>
+s1 <span class="op">=</span> <span class="fn">Student</span>(<span class="str">"Balaji"</span>, <span class="num">25</span>)
+s2 <span class="op">=</span> <span class="fn">Student</span>(<span class="str">"Alice"</span>, <span class="num">22</span>)
+
+s1.<span class="fn">introduce</span>()
+s2.<span class="fn">introduce</span>()
+s1.<span class="fn">set_grade</span>(<span class="str">"A+"</span>)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Hi, I'm Balaji, age 25
+Hi, I'm Alice, age 22
+Grade set to A+</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Inheritance</div>
+        <div class="explain-box"><strong>Inheritance</strong> lets a child class reuse methods from a parent class and add new ones.</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="kw">class</span> <span class="fn">Animal</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):
+        self.name <span class="op">=</span> name
+    <span class="kw">def</span> <span class="fn">speak</span>(self):
+        <span class="fn">print</span>(<span class="str">f"<span class="op">{</span>self.name<span class="op">}</span> makes a sound"</span>)
+
+<span class="kw">class</span> <span class="fn">Dog</span>(<span class="fn">Animal</span>):   <span class="cmt"># Inherits Animal</span>
+    <span class="kw">def</span> <span class="fn">speak</span>(self):    <span class="cmt"># Override</span>
+        <span class="fn">print</span>(<span class="str">f"<span class="op">{</span>self.name<span class="op">}</span> barks: Woof!"</span>)
+
+dog <span class="op">=</span> <span class="fn">Dog</span>(<span class="str">"Bruno"</span>)
+dog.<span class="fn">speak</span>()   <span class="cmt"># Bruno barks: Woof!</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Bruno barks: Woof!</pre></div>
+      </div>
+    `
+  },
+  // 11 - FILES
+  {
+    tag: "Lesson 12",
+    title: "File Handling",
+    desc: "Read and write files with Python. This is essential for storing data between program runs.",
+    crumb: "file-handling",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Reading & Writing Files</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Writing to a file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"notes.txt"</span>, <span class="str">"w"</span>) <span class="kw">as</span> f:
+    f.<span class="fn">write</span>(<span class="str">"Hello from Balaji!\n"</span>)
+    f.<span class="fn">write</span>(<span class="str">"Learn Python every day.\n"</span>)
+
+<span class="cmt"># Reading entire file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"notes.txt"</span>, <span class="str">"r"</span>) <span class="kw">as</span> f:
+    content <span class="op">=</span> f.<span class="fn">read</span>()
+    <span class="fn">print</span>(content)
+
+<span class="cmt"># Reading line by line</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"notes.txt"</span>, <span class="str">"r"</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        <span class="fn">print</span>(line.<span class="fn">strip</span>())
+
+<span class="cmt"># Appending to a file</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"notes.txt"</span>, <span class="str">"a"</span>) <span class="kw">as</span> f:
+    f.<span class="fn">write</span>(<span class="str">"New line added!\n"</span>)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>Hello from Balaji!
+Learn Python every day.
+
+Hello from Balaji!
+Learn Python every day.</pre></div>
+        <div class="tip-box"><b>💡 Tip:</b> Always use <code>with open(...)</code> — it automatically closes the file even if an error occurs!</div>
+      </div>
+    `
+  },
+  // 12 - MODULES
+  {
+    tag: "Lesson 13",
+    title: "Modules & Libraries",
+    desc: "Python's power comes from its huge standard library and packages like NumPy, Pandas, and more.",
+    crumb: "modules",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Built-in Modules</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="kw">import</span> math
+<span class="kw">import</span> random
+<span class="kw">import</span> datetime
+
+<span class="cmt"># math module</span>
+<span class="fn">print</span>(math.<span class="fn">sqrt</span>(<span class="num">25</span>))      <span class="cmt"># 5.0</span>
+<span class="fn">print</span>(math.<span class="fn">pi</span>)            <span class="cmt"># 3.14159...</span>
+<span class="fn">print</span>(math.<span class="fn">floor</span>(<span class="num">3.9</span>))   <span class="cmt"># 3</span>
+
+<span class="cmt"># random module</span>
+<span class="fn">print</span>(random.<span class="fn">randint</span>(<span class="num">1</span>, <span class="num">10</span>))  <span class="cmt"># Random 1–10</span>
+items <span class="op">=</span> [<span class="str">"a"</span>, <span class="str">"b"</span>, <span class="str">"c"</span>]
+<span class="fn">print</span>(random.<span class="fn">choice</span>(items))   <span class="cmt"># Random item</span>
+
+<span class="cmt"># datetime module</span>
+now <span class="op">=</span> datetime.datetime.<span class="fn">now</span>()
+<span class="fn">print</span>(now.<span class="fn">strftime</span>(<span class="str">"%Y-%m-%d"</span>))  <span class="cmt"># 2025-01-01</span></pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>5.0
+3.141592653589793
+3
+7
+b
+2025-03-29</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">Installing External Packages</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">TERMINAL</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># Install with pip</span>
+pip install requests
+pip install pandas
+pip install numpy</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="kw">import</span> requests
+
+<span class="cmt"># Fetch data from the web</span>
+response <span class="op">=</span> requests.<span class="fn">get</span>(<span class="str">"https://api.github.com"</span>)
+<span class="fn">print</span>(response.status_code)   <span class="cmt"># 200 = OK</span></pre>
+        </div>
+      </div>
+    `
+  },
+  // 13 - FINAL PROJECT
+  {
+    tag: "Final Project 🏆",
+    title: "Student Grade Calculator",
+    desc: "Let's put it all together! Build a complete Python program using variables, loops, functions, and classes.",
+    crumb: "final-project",
+    content: `
+      <div class="section-block">
+        <div class="section-title">Complete Project Code</div>
+        <div class="explain-box">This project combines <strong>classes, functions, loops, conditionals, and file handling</strong> to build a student grade management system.</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-lang">PYTHON — Full Project</span><button class="copy-btn" onclick="copyCode(this)">COPY</button></div>
+          <pre><span class="cmt"># ================================
+# Student Grade Calculator
+# Learn Python with Balaji 🐍
+# ================================</span>
+
+<span class="kw">class</span> <span class="fn">Student</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):
+        self.name <span class="op">=</span> name
+        self.scores <span class="op">=</span> []
+
+    <span class="kw">def</span> <span class="fn">add_score</span>(self, score):
+        <span class="kw">if</span> <span class="num">0</span> <span class="op">&lt;=</span> score <span class="op">&lt;=</span> <span class="num">100</span>:
+            self.scores.<span class="fn">append</span>(score)
+        <span class="kw">else</span>:
+            <span class="fn">print</span>(<span class="str">"Score must be 0-100"</span>)
+
+    <span class="kw">def</span> <span class="fn">average</span>(self):
+        <span class="kw">if</span> <span class="kw">not</span> self.scores:
+            <span class="kw">return</span> <span class="num">0</span>
+        <span class="kw">return</span> <span class="fn">sum</span>(self.scores) <span class="op">/</span> <span class="fn">len</span>(self.scores)
+
+    <span class="kw">def</span> <span class="fn">grade</span>(self):
+        avg <span class="op">=</span> self.<span class="fn">average</span>()
+        <span class="kw">if</span> avg <span class="op">&gt;=</span> <span class="num">90</span>: <span class="kw">return</span> <span class="str">"A+"</span>
+        <span class="kw">elif</span> avg <span class="op">&gt;=</span> <span class="num">80</span>: <span class="kw">return</span> <span class="str">"A"</span>
+        <span class="kw">elif</span> avg <span class="op">&gt;=</span> <span class="num">70</span>: <span class="kw">return</span> <span class="str">"B"</span>
+        <span class="kw">elif</span> avg <span class="op">&gt;=</span> <span class="num">60</span>: <span class="kw">return</span> <span class="str">"C"</span>
+        <span class="kw">else</span>: <span class="kw">return</span> <span class="str">"F"</span>
+
+    <span class="kw">def</span> <span class="fn">report</span>(self):
+        <span class="fn">print</span>(<span class="str">f"\n📋 Report: <span class="op">{</span>self.name<span class="op">}</span>"</span>)
+        <span class="fn">print</span>(<span class="str">f"   Scores: <span class="op">{</span>self.scores<span class="op">}</span>"</span>)
+        <span class="fn">print</span>(<span class="str">f"   Average: <span class="op">{</span>self.<span class="fn">average</span>():<span class="num">.1f</span><span class="op">}</span>"</span>)
+        <span class="fn">print</span>(<span class="str">f"   Grade: <span class="op">{</span>self.<span class="fn">grade</span>()<span class="op">}</span>"</span>)
+
+<span class="cmt"># Create students</span>
+students <span class="op">=</span> [
+    <span class="fn">Student</span>(<span class="str">"Balaji"</span>),
+    <span class="fn">Student</span>(<span class="str">"Alice"</span>),
+    <span class="fn">Student</span>(<span class="str">"Bob"</span>)
+]
+
+<span class="cmt"># Add scores</span>
+students[<span class="num">0</span>].<span class="fn">add_score</span>(<span class="num">92</span>)
+students[<span class="num">0</span>].<span class="fn">add_score</span>(<span class="num">88</span>)
+students[<span class="num">0</span>].<span class="fn">add_score</span>(<span class="num">95</span>)
+
+students[<span class="num">1</span>].<span class="fn">add_score</span>(<span class="num">75</span>)
+students[<span class="num">1</span>].<span class="fn">add_score</span>(<span class="num">82</span>)
+
+students[<span class="num">2</span>].<span class="fn">add_score</span>(<span class="num">60</span>)
+students[<span class="num">2</span>].<span class="fn">add_score</span>(<span class="num">55</span>)
+
+<span class="cmt"># Print all reports</span>
+<span class="kw">for</span> s <span class="kw">in</span> students:
+    s.<span class="fn">report</span>()
+
+<span class="cmt"># Find top student</span>
+top <span class="op">=</span> <span class="fn">max</span>(students, key<span class="op">=</span><span class="kw">lambda</span> s: s.<span class="fn">average</span>())
+<span class="fn">print</span>(<span class="str">f"\n🏆 Top Student: <span class="op">{</span>top.name<span class="op">}</span> (<span class="op">{</span>top.<span class="fn">average</span>():<span class="num">.1f</span><span class="op">}</span>)"</span>)</pre>
+        </div>
+        <div class="output-block"><div class="output-label">▶ OUTPUT</div><pre>📋 Report: Balaji
+   Scores: [92, 88, 95]
+   Average: 91.7
+   Grade: A+
+
+📋 Report: Alice
+   Scores: [75, 82]
+   Average: 78.5
+   Grade: B
+
+📋 Report: Bob
+   Scores: [60, 55]
+   Average: 57.5
+   Grade: F
+
+🏆 Top Student: Balaji (91.7)</pre></div>
+      </div>
+      <div class="section-block">
+        <div class="section-title">🎉 Congratulations!</div>
+        <div class="explain-box">You've completed the <strong>Learn Python with Balaji</strong> course! You now know: variables, data types, operators, strings, lists, dictionaries, conditionals, loops, functions, OOP, file handling, and modules.<br><br>Keep practicing and building real projects — that's how you truly master Python! 🐍🚀</div>
+      </div>
+    `
+  }
+];
+
+let currentLesson = 0;
+const completed = new Set();
+
+function render(index) {
+  const lesson = lessons[index];
+  const content = document.getElementById('content');
+  document.getElementById('crumb').textContent = lesson.crumb;
+  document.getElementById('lesson-badge').textContent = `Lesson ${index+1} / ${lessons.length}`;
+
+  content.innerHTML = `
+    <div class="lesson-header">
+      <div class="lesson-tag">${lesson.tag}</div>
+      <h1 class="lesson-title">${lesson.title}</h1>
+      <p class="lesson-desc">${lesson.desc}</p>
+    </div>
+    ${lesson.content}
+  `;
+
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach((el, i) => {
+    el.classList.remove('active');
+    if (completed.has(i) && i !== index) el.classList.add('done');
+    else el.classList.remove('done');
+  });
+  document.querySelector(`.nav-item[data-lesson="${index}"]`).classList.add('active');
+
+  // Update buttons
+  document.getElementById('prev-btn').disabled = index === 0;
+  document.getElementById('next-btn').textContent = index === lessons.length-1 ? '🎉 Complete!' : 'Next Lesson →';
+
+  updateProgress();
+  content.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+function changeLesson(dir) {
+  completed.add(currentLesson);
+  const next = currentLesson + dir;
+  if (next >= 0 && next < lessons.length) {
+    currentLesson = next;
+    render(currentLesson);
+  }
+}
+
+function updateProgress() {
+  const pct = Math.round((completed.size / lessons.length) * 100);
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+function checkQuiz(el, chosen) {
+  const block = el.closest('.quiz-block');
+  if (block.dataset.answered) return;
+  block.dataset.answered = true;
+  const correct = parseInt(block.dataset.answer);
+  const opts = block.querySelectorAll('.quiz-opt');
+  opts.forEach((o, i) => {
+    if (i === correct) o.classList.add('correct');
+    else if (i === chosen) o.classList.add('wrong');
+  });
+  const result = block.querySelector('.quiz-result');
+  result.style.display = 'block';
+  if (chosen === correct) {
+    result.textContent = '✅ Correct! Well done!';
+    result.style.color = 'var(--accent2)';
+  } else {
+    result.textContent = '❌ Not quite. The correct answer is highlighted in green.';
+    result.style.color = 'var(--danger)';
+  }
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'COPIED!';
+    setTimeout(() => btn.textContent = 'COPY', 2000);
+  });
+}
+
+// Nav click
+document.querySelectorAll('.nav-item').forEach(el => {
+  el.addEventListener('click', () => {
+    completed.add(currentLesson);
+    currentLesson = parseInt(el.dataset.lesson);
+    render(currentLesson);
+  });
+});
+
+render(0);
+</script>
+</body>
+</html>
